@@ -1,0 +1,49 @@
+name: 19 - Status Functions
+
+on: workflow_dispatch
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Building..."
+
+  job2:
+    needs: job1
+    # No `if:` at all, so the implicit success() applies -> SKIPPED.
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "✅ Everything passed. (You only see this when build is green.)"
+
+  job3:
+    needs: job1
+    if: failure()          # only when something upstream failed
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "❌ The build failed — this is where you'd send a Slack alert."
+
+  job4:
+    needs: job1
+    if: cancelled()        # only when a human hit Cancel, or concurrency killed it
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "🚫 Run was cancelled."
+
+  job5:
+    needs: job1
+    if: always()           # green, red, or cancelled — this ALWAYS executes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cleanup / reporting
+        run: |
+          echo "🧹 Cleanup always runs."
+          echo "Upstream build result was: ${{ needs.build.result }}"
+
+  # Combining a status function with your own condition is the realistic case:
+  # "alert, but only for the main branch".
+  job6:
+    needs: job1
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Paging the on-call engineer, because main is broken."
