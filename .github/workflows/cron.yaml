@@ -2,8 +2,7 @@ name: 06 - Scheduled Run
 
 on:
   schedule:
-    - cron: '0 3 3 12 thu'      # every day at 02:00 UTC
-   
+    - cron: '0 3 3 12 thu'       
 jobs:
   scheduled-task:
     runs-on: ubuntu-latest
