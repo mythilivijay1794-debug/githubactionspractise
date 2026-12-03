@@ -1,5 +1,3 @@
-
-
 name: 10 - Checkout
 
 on: workflow_dispatch
