@@ -5,18 +5,18 @@ on: workflow_dispatch
 jobs:
   # ── 1. Simplest possible call: take every default ────────────────────────
   test-defaults:
-    uses: ./.github/workflows/27-reusable-workflow-callee.yml
+    uses: ./.github/workflows/callee.yml
 
   # ── 2. Pass explicit inputs ──────────────────────────────────────────────
   test-node-22:
-    uses: ./.github/workflows/27-reusable-workflow-callee.yml
+    uses: ./.github/workflows/callee.yml
     with:
       node-version: '22'
       run-lint: false                 # boolean input -> no quotes
 
   # ── 3. Pass a secret ─────────────────────────────────────────────────────
   test-with-secret:
-    uses: ./.github/workflows/27-reusable-workflow-callee.yml
+    uses: ./.github/workflows/callee.yml
     with:
       node-version: '20'
     secrets:
@@ -35,7 +35,7 @@ jobs:
       fail-fast: false
       matrix:
         node: ['20', '22', '24']
-    uses: ./.github/workflows/27-reusable-workflow-callee.yml
+    uses: ./.github/workflows/callee.yml
     with:
       node-version: ${{ matrix.node }}
 
